@@ -1,0 +1,103 @@
+<div class="form-container">
+  <div class="form-card">
+    <header class="form-header">
+      <h1>{{ isEditMode ? 'Edit Todo' : 'Create New Todo' }}</h1>
+      <p class="subtitle">
+        {{ isEditMode ? 'Update your task details' : 'Add a new task to your list' }}
+      </p>
+    </header>
+
+    <form [formGroup]="todoForm" (ngSubmit)="onSubmit()" class="todo-form">
+      <!-- Title Field -->
+      <div class="form-group">
+        <div class="label-wrapper">
+          <label for="title">Title <span class="required">*</span></label>
+          <span class="char-count">{{ titleCharCount }}</span>
+        </div>
+        <input
+          id="title"
+          type="text"
+          formControlName="title"
+          placeholder="e.g., Complete project documentation"
+          class="form-control"
+          [class.error]="titleErrors"
+        />
+        @if (titleErrors) {
+          <span class="error-message">{{ titleErrors }}</span>
+        }
+      </div>
+
+      <!-- Description Field -->
+      <div class="form-group">
+        <div class="label-wrapper">
+          <label for="description">Description <span class="required">*</span></label>
+          <span class="char-count">{{ descriptionCharCount }}</span>
+        </div>
+        <textarea
+          id="description"
+          formControlName="description"
+          placeholder="Describe your task in detail..."
+          rows="4"
+          class="form-control"
+          [class.error]="descriptionErrors"
+        ></textarea>
+        @if (descriptionErrors) {
+          <span class="error-message">{{ descriptionErrors }}</span>
+        }
+      </div>
+
+      <!-- Priority Field -->
+      <div class="form-group">
+        <label for="priority">Priority <span class="required">*</span></label>
+        <select
+          id="priority"
+          formControlName="priority"
+          class="form-control form-select"
+        >
+          <option value="low">Low - Can wait</option>
+          <option value="medium">Medium - Normal priority</option>
+          <option value="high">High - Urgent</option>
+        </select>
+      </div>
+
+      <!-- End Date Field -->
+      <div class="form-group">
+        <label for="endDate">End Date <span class="required">*</span></label>
+        <input
+          id="endDate"
+          type="date"
+          formControlName="endDate"
+          class="form-control"
+          [class.error]="endDateErrors"
+        />
+        @if (endDateErrors) {
+          <span class="error-message">{{ endDateErrors }}</span>
+        }
+        <span class="field-hint">Select when this task should be completed</span>
+      </div>
+
+      <!-- Form Actions -->
+      <div class="form-actions">
+        <button
+          type="button"
+          (click)="onCancel()"
+          class="btn btn-secondary"
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="todoForm.invalid"
+        >
+          {{ isEditMode ? 'Update Todo' : 'Create Todo' }}
+        </button>
+      </div>
+
+      <!-- Required Fields Note -->
+      <p class="form-note">
+        <span class="required">*</span> Required fields
+      </p>
+    </form>
+  </div>
+</div>

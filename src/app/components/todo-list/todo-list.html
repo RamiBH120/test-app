@@ -1,0 +1,93 @@
+<div class="todo-container">
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div>
+        <h1>My Todos</h1>
+        @if (userEmail$ | async; as email) {
+          <p class="user-email">{{ email }}</p>
+        }
+      </div>
+      <button (click)="onLogout()" class="btn-logout">
+        Logout
+      </button>
+    </div>
+  </header>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat-card">
+      <span class="stat-number">{{ (totalTodoCount$ | async) || 0 }}</span>
+      <span class="stat-label">Total Tasks</span>
+    </div>
+    <div class="stat-card active">
+      <span class="stat-number">{{ (activeTodoCount$ | async) || 0 }}</span>
+      <span class="stat-label">Active</span>
+    </div>
+  </div>
+
+  <!-- Add Button -->
+  <button (click)="onAddTodo()" class="btn-add">
+    <span class="plus-icon">+</span>
+    Add New Todo
+  </button>
+
+  <!-- Todo List -->
+  <div class="todo-list">
+    @for (todo of todos$ | async; track todo.id) {
+      <div class="todo-card" [class.completed]="todo.completed">
+        <div class="todo-header">
+          <div class="todo-checkbox-wrapper">
+            <input
+              type="checkbox"
+              [checked]="todo.completed"
+              (change)="onToggleTodo(todo.id)"
+              class="todo-checkbox"
+              [id]="'todo-' + todo.id"
+            />
+            <label [for]="'todo-' + todo.id" class="todo-title">
+              {{ todo.title }}
+            </label>
+          </div>
+          <span class="priority-badge" [ngClass]="getPriorityClass(todo.priority)">
+            {{ todo.priority }}
+          </span>
+        </div>
+
+        <p class="todo-description">{{ todo.description }}</p>
+
+        <div class="todo-footer">
+          <div class="todo-date" [class.overdue]="isOverdue(todo.endDate) && !todo.completed">
+            <span class="date-icon">📅</span>
+            {{ formatDate(todo.endDate) }}
+            @if (isOverdue(todo.endDate) && !todo.completed) {
+              <span class="overdue-badge">Overdue</span>
+            }
+          </div>
+
+          <div class="todo-actions">
+            <button
+              (click)="onEditTodo(todo)"
+              class="btn-action btn-edit"
+              [disabled]="todo.completed"
+            >
+              Edit
+            </button>
+            <button
+              (click)="onDeleteTodo(todo.id)"
+              class="btn-action btn-delete"
+            >
+              Delete
+            </button>
+          </div>
+        </div>
+      </div>
+    } @empty {
+      <div class="empty-state">
+        <div class="empty-icon">📝</div>
+        <h3>No todos yet</h3>
+        <p>Click "Add New Todo" to create your first task</p>
+      </div>
+    }
+  </div>
+</div>
